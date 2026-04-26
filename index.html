@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+     <html lang="en">
+     <head>
+     <title>Interactive Icons By Mili</title>
+     <style>
+         body {
+             margin: 0;
+             background: white;
+             height: 100vh;
+             display: flex;
+             justify-content: center;
+             align-items: center;
+         }
+         .grid {
+             display: grid;
+             grid-template-columns: repeat(3, 160px);
+             gap: 50px;
+             justify-items: center;
+             align-items: center;
+         }
+         .icon {
+             cursor: pointer;
+             transition: transform 0.2s ease;
+             }
+         .icon:hover {
+             transform: scale(1.1);
+         }
+
+         .icon1 {
+             width: 110px;
+             height: 110px;
+         }
+         .icon2 {
+             width: 130px;
+             height: 130px;
+             transform: translateY(10px);
+         }
+         .icon2:hover {
+            transform: translateY(10px) scale(1.1);
+         }
+         .icon3 {
+             width: 95px;
+             height: 95px;
+         }
+         .icon4 {
+             width: 90px;
+             height: 90px;
+         }
+         .icon5 {
+             width: 130px;
+             height: 130px;
+             transform: translateY(-20px);
+         }
+         .icon5:hover {
+            transform: translateY(-20px) scale(1.1);
+
+         }
+         .icon6 {
+             width: 130px;
+             height: 130px;
+         }
+         .icon7 {
+             width: 100px;
+             height: 100px;
+         }
+         .icon8 {
+             width: 100px;
+             height: 100px;
+         }
+        .icon9 {
+             width: 110px;
+             height: 110px;
+         }
+     </style>
+     </head>
+
+     <body>
+         <div class="grid">
+             <img class="icon icon1"
+                 src="img/icon1-a.svg"
+                 data-a="img/icon1-a.svg"
+                 data-b="img/icon1-b.svg"
+                 data-sound="sounds/icon1.mp3">
+
+             <img class="icon icon2"
+                 src="img/icon2-a.svg"
+                 data-a="img/icon2-a.svg"
+                 data-b="img/icon2-b.svg"
+                 data-sound="sounds/icon2.mp3">
+
+             <img class="icon icon3"
+                 src="img/icon3-a.svg"
+                 data-a="img/icon3-a.svg"
+                 data-b="img/icon3-b.svg"
+                 data-sound="sounds/icon3.mp3">
+
+             <img class="icon icon4"
+                 src="img/icon4-a.svg"
+                 data-a="img/icon4-a.svg"
+                 data-b="img/icon4-b.svg"
+                 data-sound="sounds/icon4.mp3">
+
+             <img class="icon icon5"
+                 src="img/icon5-a.svg"
+                 data-a="img/icon5-a.svg"
+                 data-b="img/icon5-b.svg"
+                 data-sound="sounds/icon5.mp3">
+
+             <img class="icon icon6"
+                 src="img/icon6-a.svg"
+                 data-a="img/icon6-a.svg"
+                 data-b="img/icon6-b.svg"
+                 data-sound="sounds/icon6.mp3">
+
+             <img class="icon icon7"
+                 src="img/icon7-a.svg"
+                 data-a="img/icon7-a.svg"
+                 data-b="img/icon7-b.svg"
+                 data-sound="sounds/icon7.mp3">
+
+             <img class="icon icon8"
+                 src="img/icon8-a.svg"
+                 data-a="img/icon8-a.svg"
+                 data-b="img/icon8-b.svg"
+                 data-sound="sounds/icon8.mp3">
+
+             <img class="icon icon9"
+                 src="img/icon9-a.svg"
+                 data-a="img/icon9-a.svg"
+                 data-b="img/icon9-b.svg"
+                 data-sound="sounds/icon9.mp3">
+          </div>
+
+     <script>
+         const icons = document.querySelectorAll(".icon");
+
+         icons.forEach(icon => {
+             icon.addEventListener("mouseenter", () => {
+                 icon.src = icon.dataset.b;
+
+                 const sound = new Audio(icon.dataset.sound);
+                 sound.currentTime = 0;
+                 sound.play();
+             });
+
+             icon.addEventListener("mouseleave", () => {
+                 icon.src = icon.dataset.a;
+             });
+         });
+     </script>
+
+     </body>
+</html>
